@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: roblox-version-status-bot
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python main.py"
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: UPDATE_SECONDS
+        value: "20"
